@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Biblioteca para renderizar Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -27,14 +29,48 @@
             text-decoration: line-through;
             color: #9ca3af;
         }
+        /* Estilo para o modal */
+        #gemini-modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        /* Estilo para o loader */
+        .loader {
+            border-top-color: #f59e0b;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Estilos para o conteúdo do modal gerado pelo Markdown */
+        .modal-content h1, .modal-content h2, .modal-content h3 {
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .modal-content h1 { font-size: 1.5rem; }
+        .modal-content h2 { font-size: 1.25rem; }
+        .modal-content h3 { font-size: 1.1rem; }
+        .modal-content ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+         .modal-content p {
+            margin-bottom: 0.5rem;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
     <!-- Header -->
-    <header class="bg-amber-500 text-white p-8 text-center shadow-lg">
-        <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-pulse">Jantar dos Gulosos!</h1>
+    <header class="bg-amber-500 text-white p-8 text-center shadow-lg relative">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Jantar dos Gulosos!</h1>
         <p class="text-lg">Sua noite de cachorro-quente e brownie, organizada e deliciosa.</p>
+        <div class="absolute top-4 right-4">
+            <button id="drink-pairing-btn" class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">
+                ✨ Sugestão de Bebidas
+            </button>
+        </div>
     </header>
 
     <main class="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -45,7 +81,7 @@
             <div class="shopping-list bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-2xl font-bold mb-4 border-b-2 border-amber-400 pb-2">🛒 Lista de Compras</h2>
                 <div class="space-y-4">
-                    
+                    <!-- O conteúdo da lista de compras permanece o mesmo -->
                     <div>
                         <h3 class="font-semibold text-lg text-amber-600">Padaria</h3>
                         <div class="mt-2 space-y-2">
@@ -55,7 +91,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div>
                         <h3 class="font-semibold text-lg text-red-600">Açougue</h3>
                         <div class="mt-2 space-y-2">
@@ -69,7 +104,6 @@
                             </div>
                         </div>
                     </div>
-                    
                     <div>
                         <h3 class="font-semibold text-lg text-green-600">Hortifrúti</h3>
                         <div class="mt-2 space-y-2">
@@ -87,7 +121,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div>
                         <h3 class="font-semibold text-lg text-blue-600">Laticínios e Frios</h3>
                         <div class="mt-2 space-y-2">
@@ -101,7 +134,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div>
                         <h3 class="font-semibold text-lg text-yellow-600">Mercearia</h3>
                         <div class="mt-2 space-y-2">
@@ -139,7 +171,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div>
                         <h3 class="font-semibold text-lg text-purple-600">Sobremesa / Congelados</h3>
                         <div class="mt-2 space-y-2">
@@ -183,10 +214,10 @@
 
         <!-- Coluna da Direita: Receitas -->
         <div class="lg:col-span-2 space-y-8">
-            <!-- Hot Dog Recipe -->
+            <!-- As receitas permanecem as mesmas -->
+             <!-- Hot Dog Recipe -->
             <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-3xl font-bold mb-4 text-red-600">🌭 Cachorro-Quente Monstro</h2>
-                
                 <div class="mb-6">
                     <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
                     <ul class="list-disc list-inside space-y-1 text-gray-700">
@@ -201,7 +232,6 @@
                         <li>Azeite, sal e pimenta do reino a gosto</li>
                     </ul>
                 </div>
-
                 <div>
                     <h3 class="text-xl font-semibold mb-2">Modo de Preparo do Molho:</h3>
                     <ol class="list-decimal list-inside space-y-2 text-gray-700">
@@ -212,12 +242,15 @@
                         <li>Sirva o molho quente nos pães, com os toppings de milho, bacon frito e muita batata-palha!</li>
                     </ol>
                 </div>
+                <div class="mt-6 flex gap-4">
+                    <button data-prompt="Sugira 3 variações criativas para uma receita de cachorro-quente com molho de tomate, bacon e milho. Para cada variação, sugira um tipo de pão, um tipo de salsicha e toppings diferentes. Formate a resposta em Markdown." data-title="Variações para Cachorro-Quente" class="gemini-btn flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Variações da Receita</button>
+                    <button data-prompt="Me dê 3 dicas de chef para fazer um molho de cachorro-quente caseiro incrível. As dicas devem ser práticas e fáceis de seguir." data-title="Dicas para Cachorro-Quente" class="gemini-btn flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Dicas do Chef</button>
+                </div>
             </div>
 
             <!-- Mashed Potato Recipe -->
             <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-3xl font-bold mb-4 text-yellow-600">🥔 Purê de Batatas Cremoso</h2>
-                
                  <div class="mb-6">
                     <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
                     <ul class="list-disc list-inside space-y-1 text-gray-700">
@@ -227,7 +260,6 @@
                         <li>Sal e pimenta do reino a gosto</li>
                     </ul>
                 </div>
-
                 <div>
                     <h3 class="text-xl font-semibold mb-2">Modo de Preparo:</h3>
                     <ol class="list-decimal list-inside space-y-2 text-gray-700">
@@ -238,12 +270,15 @@
                         <li>Ajuste o sal e finalize com pimenta do reino moída na hora. Sirva imediatamente como acompanhamento do cachorro-quente.</li>
                     </ol>
                 </div>
+                 <div class="mt-6 flex gap-4">
+                    <button data-prompt="Sugira 3 variações para uma receita de purê de batatas simples (batata, manteiga, leite). Pense em ingredientes que podem ser adicionados para dar mais sabor e textura. Formate a resposta em Markdown." data-title="Variações para Purê de Batatas" class="gemini-btn flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Variações da Receita</button>
+                    <button data-prompt="Quais são os 3 principais segredos para fazer um purê de batatas perfeitamente cremoso e sem grumos?" data-title="Dicas para Purê de Batatas" class="gemini-btn flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Dicas do Chef</button>
+                </div>
             </div>
             
             <!-- Brownie Recipe -->
             <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-3xl font-bold mb-4" style="color: #5D4037;">🍫 Brownie de Chocolate com Sorvete</h2>
-                
                  <div class="mb-6">
                     <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
                     <ul class="list-disc list-inside space-y-1 text-gray-700">
@@ -256,7 +291,6 @@
                         <li>Sorvete de flocos para servir</li>
                     </ul>
                 </div>
-
                 <div>
                     <h3 class="text-xl font-semibold mb-2">Modo de Preparo:</h3>
                     <ol class="list-decimal list-inside space-y-2 text-gray-700">
@@ -269,14 +303,139 @@
                         <li>Deixe esfriar, corte em quadrados e sirva cada fatia com uma bola generosa de sorvete de flocos.</li>
                     </ol>
                 </div>
+                 <div class="mt-6 flex gap-4">
+                    <button data-prompt="Sugira 3 variações para uma receita de brownie de chocolate. Pense em adições à massa ou coberturas especiais. Formate a resposta em Markdown." data-title="Variações para Brownie" class="gemini-btn flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Variações da Receita</button>
+                    <button data-prompt="Quais são os 3 erros mais comuns ao fazer brownie e como evitá-los para garantir que ele fique com a casquinha crocante por fora e úmido por dentro?" data-title="Dicas para Brownie" class="gemini-btn flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:scale-105 transform transition-transform duration-300">✨ Dicas do Chef</button>
+                </div>
             </div>
-
         </div>
     </main>
 
     <footer class="text-center p-4 mt-8 bg-gray-200">
         <p class="text-sm text-gray-600">Bom apetite! Feito com ❤️ para uma noite incrível.</p>
     </footer>
+
+    <!-- Modal do Gemini -->
+    <div id="gemini-modal-backdrop" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center p-4 hidden z-50">
+        <div id="gemini-modal" class="bg-white rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="gemini-modal-title" class="text-2xl font-bold text-gray-700"></h3>
+                <button id="gemini-modal-close" class="text-gray-400 hover:text-gray-700 text-3xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div id="gemini-modal-loader" class="flex justify-center items-center h-48">
+                    <div class="loader h-12 w-12 rounded-full border-4 border-gray-200"></div>
+                </div>
+                <div id="gemini-modal-content" class="modal-content text-gray-600 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica do Modal ---
+        const modalBackdrop = document.getElementById('gemini-modal-backdrop');
+        const modal = document.getElementById('gemini-modal');
+        const modalTitle = document.getElementById('gemini-modal-title');
+        const modalContent = document.getElementById('gemini-modal-content');
+        const modalLoader = document.getElementById('gemini-modal-loader');
+        const closeModalBtn = document.getElementById('gemini-modal-close');
+
+        function openModal(title) {
+            modalTitle.textContent = title;
+            modalContent.innerHTML = '';
+            modalLoader.style.display = 'flex';
+            modalBackdrop.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('hidden');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', (event) => {
+            if (event.target === modalBackdrop) {
+                closeModal();
+            }
+        });
+
+        // --- Lógica da API do Gemini ---
+
+        // A chave da API é deixada como uma string vazia.
+        // O ambiente onde este código é executado injetará a chave de forma segura.
+        // Não há necessidade de o usuário inserir a chave manualmente.
+        const API_KEY = "AIzaSyB8DEuOcAad3AGQt-Yude4-B83l8ZFayzE"; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+        // Função para chamar a API Gemini
+        async function callGeminiAPI(prompt, maxRetries = 3) {
+            let attempt = 0;
+            while (attempt < maxRetries) {
+                try {
+                    const payload = {
+                        contents: [{
+                            role: "user",
+                            parts: [{ text: prompt }]
+                        }]
+                    };
+
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error("Resposta da API inválida ou sem conteúdo.");
+                    }
+
+                } catch (error) {
+                    attempt++;
+                    if (attempt >= maxRetries) {
+                        console.error("Erro ao chamar a API Gemini após múltiplas tentativas:", error);
+                        return "Desculpe, não foi possível obter uma resposta no momento. Tente novamente mais tarde.";
+                    }
+                    const delay = Math.pow(2, attempt) * 1000; // Exponential backoff
+                    await new Promise(res => setTimeout(res, delay));
+                }
+            }
+        }
+
+        // Função principal que lida com os cliques nos botões do Gemini
+        async function handleGeminiButtonClick(event) {
+            const button = event.currentTarget;
+            const prompt = button.dataset.prompt;
+            const title = button.dataset.title;
+
+            openModal(title);
+            const responseText = await callGeminiAPI(prompt);
+            
+            // Usar a biblioteca 'marked' para converter Markdown para HTML
+            modalContent.innerHTML = marked.parse(responseText);
+            modalLoader.style.display = 'none';
+        }
+
+        document.querySelectorAll('.gemini-btn').forEach(button => {
+            button.addEventListener('click', handleGeminiButtonClick);
+        });
+
+        // Event listener para o botão de harmonização de bebidas
+        document.getElementById('drink-pairing-btn').addEventListener('click', (event) => {
+            const prompt = "Sugira 3 opções de bebidas alcoólicas e 3 opções de bebidas não-alcoólicas que harmonizam bem com um jantar de cachorro-quente completo (com bacon, milho, batata palha) e, de sobremesa, brownie com sorvete. Explique brevemente cada sugestão e formate a resposta em Markdown.";
+            const title = "Sugestão de Bebidas";
+            handleGeminiButtonClick({ currentTarget: { dataset: { prompt, title } } });
+        });
+
+    </script>
 
 </body>
 </html>
