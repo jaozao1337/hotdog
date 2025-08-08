@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jantar dos Gulosos: Hot Dog & Brownie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .recipe-card, .shopping-list, .pricing-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .recipe-card:hover, .shopping-list:hover, .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .checkbox-label:hover {
+            background-color: #f0fdf4;
+        }
+        input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-amber-500 text-white p-8 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-pulse">Jantar dos Gulosos!</h1>
+        <p class="text-lg">Sua noite de cachorro-quente e brownie, organizada e deliciosa.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Coluna da Esquerda: Lista de Compras e Preços -->
+        <div class="lg:col-span-1 space-y-8">
+            <!-- Shopping List -->
+            <div class="shopping-list bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-amber-400 pb-2">🛒 Lista de Compras</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <h3 class="font-semibold text-lg text-amber-600">Padaria</h3>
+                        <div class="mt-2 space-y-2">
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item1" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-amber-500 focus:ring-amber-500">
+                                <label for="item1" class="ml-3 text-gray-700">Pão de cachorro-quente (pacote com 12)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg text-red-600">Açougue</h3>
+                        <div class="mt-2 space-y-2">
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item2" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-red-500 focus:ring-red-500">
+                                <label for="item2" class="ml-3 text-gray-700">Salsicha (aprox. 1 kg)</label>
+                            </div>
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item3" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-red-500 focus:ring-red-500">
+                                <label for="item3" class="ml-3 text-gray-700">Bacon em cubos (250g)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold text-lg text-green-600">Hortifrúti</h3>
+                        <div class="mt-2 space-y-2">
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item4" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                                <label for="item4" class="ml-3 text-gray-700">Batata inglesa (1.5 kg)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item5" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                                <label for="item5" class="ml-3 text-gray-700">Cebola (2 unidades)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item6" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                                <label for="item6" class="ml-3 text-gray-700">Alho (1 cabeça)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg text-blue-600">Laticínios e Frios</h3>
+                        <div class="mt-2 space-y-2">
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item7" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-500 focus:ring-blue-500">
+                                <label for="item7" class="ml-3 text-gray-700">Manteiga (tablete de 200g)</label>
+                            </div>
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item8" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-500 focus:ring-blue-500">
+                                <label for="item8" class="ml-3 text-gray-700">Leite integral (1 litro)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg text-yellow-600">Mercearia</h3>
+                        <div class="mt-2 space-y-2">
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item9" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item9" class="ml-3 text-gray-700">Molho de tomate (sachê 300g, 2 unidades)</label>
+                            </div>
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item10" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item10" class="ml-3 text-gray-700">Milho verde (lata, 1 unidade)</label>
+                            </div>
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item11" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item11" class="ml-3 text-gray-700">Batata-palha (pacote grande)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item12" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item12" class="ml-3 text-gray-700">Farinha de trigo (1kg)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item13" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item13" class="ml-3 text-gray-700">Açúcar (1kg)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item14" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item14" class="ml-3 text-gray-700">Chocolate em pó ou achocolatado (200g)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item15" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item15" class="ml-3 text-gray-700">Ovos (dúzia)</label>
+                            </div>
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item16" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500">
+                                <label for="item16" class="ml-3 text-gray-700">Sal, pimenta do reino</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg text-purple-600">Sobremesa / Congelados</h3>
+                        <div class="mt-2 space-y-2">
+                             <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item17" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-500 focus:ring-purple-500">
+                                <label for="item17" class="ml-3 text-gray-700">Chocolate meio amargo em barra (180g)</label>
+                            </div>
+                            <div class="checkbox-label flex items-center p-2 rounded-lg">
+                                <input id="item18" type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-500 focus:ring-purple-500">
+                                <label for="item18" class="ml-3 text-gray-700">Sorvete de Flocos (pote 1.5L)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing -->
+            <div class="pricing-card bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-green-400 pb-2">💰 Estimativa de Custos (Caçador/SC)</h2>
+                <ul class="space-y-2 text-gray-600">
+                    <li class="flex justify-between"><span>Pão de cachorro-quente:</span> <strong>R$ 8,00</strong></li>
+                    <li class="flex justify-between"><span>Salsicha (1kg):</span> <strong>R$ 12,50</strong></li>
+                    <li class="flex justify-between"><span>Bacon (250g):</span> <strong>R$ 15,00</strong></li>
+                    <li class="flex justify-between"><span>Batata Inglesa (1.5kg):</span> <strong>R$ 4,50</strong></li>
+                    <li class="flex justify-between"><span>Leite (1L):</span> <strong>R$ 5,50</strong></li>
+                    <li class="flex justify-between"><span>Manteiga (200g):</span> <strong>R$ 10,50</strong></li>
+                    <li class="flex justify-between"><span>Molho de Tomate (2x):</span> <strong>R$ 7,00</strong></li>
+                    <li class="flex justify-between"><span>Milho e Batata-palha:</span> <strong>R$ 15,00</strong></li>
+                    <li class="flex justify-between"><span>Ingredientes Brownie:</span> <strong>R$ 35,00</strong></li>
+                    <li class="flex justify-between"><span>Sorvete de Flocos:</span> <strong>R$ 25,00</strong></li>
+                </ul>
+                <div class="border-t mt-4 pt-4">
+                    <p class="flex justify-between text-xl font-bold text-green-600">
+                        <span>Total Estimado:</span>
+                        <span>~ R$ 138,00</span>
+                    </p>
+                    <p class="text-xs text-gray-400 mt-2">*Preços são estimativas baseadas em pesquisas locais e podem variar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna da Direita: Receitas -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Hot Dog Recipe -->
+            <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold mb-4 text-red-600">🌭 Cachorro-Quente Monstro</h2>
+                
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>12 pães de cachorro-quente</li>
+                        <li>1 kg de salsicha</li>
+                        <li>2 sachês de molho de tomate pronto</li>
+                        <li>2 cebolas picadas</li>
+                        <li>4 dentes de alho picados</li>
+                        <li>250g de bacon em cubos</li>
+                        <li>1 lata de milho verde, escorrido</li>
+                        <li>Batata-palha a gosto</li>
+                        <li>Azeite, sal e pimenta do reino a gosto</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Modo de Preparo do Molho:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Em uma panela grande, frite o bacon no azeite até ficar bem crocante. Retire o bacon e reserve, deixando a gordura na panela.</li>
+                        <li>Na mesma panela, refogue a cebola e o alho na gordura do bacon até dourar.</li>
+                        <li>Adicione as salsichas (previamente fervidas e escorridas) e dê uma leve fritada.</li>
+                        <li>Despeje os molhos de tomate, tempere com sal e pimenta. Deixe cozinhar em fogo baixo por cerca de 15 minutos para apurar o sabor.</li>
+                        <li>Sirva o molho quente nos pães, com os toppings de milho, bacon frito e muita batata-palha!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Mashed Potato Recipe -->
+            <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold mb-4 text-yellow-600">🥔 Purê de Batatas Cremoso</h2>
+                
+                 <div class="mb-6">
+                    <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>1.5 kg de batatas inglesas</li>
+                        <li>200g de manteiga com sal</li>
+                        <li>Aprox. 200ml de leite integral (ou até dar o ponto)</li>
+                        <li>Sal e pimenta do reino a gosto</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Modo de Preparo:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Descasque as batatas, corte em pedaços e cozinhe em água com sal até ficarem bem macias.</li>
+                        <li>Escorra bem as batatas e passe-as por um espremedor ainda quentes.</li>
+                        <li>Leve a batata espremida de volta à panela em fogo baixo. Adicione a manteiga e mexa vigorosamente até derreter e incorporar.</li>
+                        <li>Adicione o leite aos poucos, mexendo sempre, até atingir a cremosidade desejada.</li>
+                        <li>Ajuste o sal e finalize com pimenta do reino moída na hora. Sirva imediatamente como acompanhamento do cachorro-quente.</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Brownie Recipe -->
+            <div class="recipe-card bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold mb-4" style="color: #5D4037;">🍫 Brownie de Chocolate com Sorvete</h2>
+                
+                 <div class="mb-6">
+                    <h3 class="text-xl font-semibold mb-2">Ingredientes:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>4 ovos</li>
+                        <li>1 xícara de açúcar</li>
+                        <li>1 xícara de achocolatado ou chocolate em pó</li>
+                        <li>2 xícaras de farinha de trigo</li>
+                        <li>200g de manteiga sem sal, derretida</li>
+                        <li>180g de chocolate meio amargo picado</li>
+                        <li>Sorvete de flocos para servir</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Modo de Preparo:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Em uma tigela, bata os ovos com o açúcar até obter um creme claro.</li>
+                        <li>Adicione a manteiga derretida e o chocolate em pó, misturando bem.</li>
+                        <li>Incorpore a farinha de trigo peneirada aos poucos, mexendo delicadamente.</li>
+                        <li>Adicione os pedaços de chocolate meio amargo à massa.</li>
+                        <li>Despeje a massa em uma forma retangular (aprox. 20x30cm) untada e enfarinhada.</li>
+                        <li>Asse em forno pré-aquecido a 180°C por cerca de 30-35 minutos. O ponto ideal é quando a parte de cima forma uma casquinha e o interior ainda está úmido (faça o teste do palito, ele deve sair com um pouco de massa grudada).</li>
+                        <li>Deixe esfriar, corte em quadrados e sirva cada fatia com uma bola generosa de sorvete de flocos.</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-4 mt-8 bg-gray-200">
+        <p class="text-sm text-gray-600">Bom apetite! Feito com ❤️ para uma noite incrível.</p>
+    </footer>
+
+</body>
+</html>
